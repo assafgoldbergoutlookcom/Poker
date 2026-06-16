@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Poker Trainer">
+<meta name="theme-color" content="#0e1116">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjogIlBva2VyIFRyYWluZXIiLCAic2hvcnRfbmFtZSI6ICJQb2tlciBHVE8iLCAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwgIm9yaWVudGF0aW9uIjogImFueSIsICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMwZTExMTYiLCAidGhlbWVfY29sb3IiOiAiIzBlMTExNiIsICJpY29ucyI6IFt7InNyYyI6ICJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQUxRQUFBQzBDQVlBQUFBOXpRWXlBQUFSM0VsRVFWUjRuTzJkZVZnVVY3Nkd2MjZhUnZZZEJFUlEyUlFFeFNnaXhpMmdVUk8zaU5Hb2NVV0QwUmk5S3BsRTQyaTR6c1FsRSs5bzRwaE5UVzdtanNuY2NjbGtHZmVZeEgzQkpZSXlMQkZFVVJDeFdWV1lQeEt4aGFxbXEydnJydnE5eitQek5IVzZUbjNZTDZkUG5hcHpTZ01yd1Mrb1k2UGNHUWgrbEJibmFlVE9JRnNBRWxqNXlDRzRwQWNraWRXTFZIS0xmaENTbUdpT21IS0xWakdKVExTR0dHSUxYaUdKVEhCRlNMRzFRbFVFa015RVpRanBqU0IvR1NReUlSUjhXMnZlTFRUSlRBZ0pYNTk0Q1UweUUyTEF4eXVMbW5jU21aQUtybDBRemkwMHlVeElDVmZmT0FsTk1oTnl3TVU3czRVbW1RazVNZGMvbmRoQitOQ1kwbGJ1Q0FRTG1qM1g1WTdBaUZrZGJxbGFaeExZZHBGSzhOWk9FbHNWV2dxWlNXVGxJSVhZcHFRMktiU1lNcFBFeWtkTXVkbWtGdlJlRG5NaG1kV0JISjh6YXdzdFJ1dE1JcXNYTVZwcnBsYWFzWVVtbVFtaEVlUHpaL0pVa2k0SHlVd0EwbmpRUW1paFcyZVNtVEJHYUIrYSt5cHFDMDB5RTB5STZjVmpRZ3ZaT3BQTWhDbUU5TVBZVzFGYWFKS1pNQWN4UEJGY2FKS1o0SUxRdmpRSkxVUjNnMlFtTEVFSWJ4NzZLOHVWUW9JUUM4R0VwdGFaNElOUS9tZ0EvdDBOa3BrUUNyNlh5S25MUVNnS0VwcFFGTHlGcHU0R0lTUjhmZExTNUZkQ1NmQnFvYWwxSnNTQWoxZlVoNWFBWVQzNjQvbWtvWExIVUFWV3ZZeUJFbkN3MStPdDhmUGdZSy9IUDA4ZGdxRzJXdTVJaW9aYWFKRjVaZGdrQlBzRXdNL2RHeG1qWjhvZFIvRllMRFQxbjFzblBDQUU4NTk1c2Vubm1jbXBpQTJKbERHUjdXQ3BYOVJDaTRSR284RTcwMTZEWG1mZnRNMU9xOFU3MHpLZzA5ckptRXpaa05BaU1UdGxIQkxDWTF0c2p3Mkp4TXREWDVBaGtUb2dvVVVnUENBRXJ6ODNtN1Y4OGFnWmlBZ01sUzZRaWlDaEJVYW50Y09HdEdWb28zZGdmWTllWjQ4TmFjdW82eUVDSkxUQVpJeEpRL2NPblZ0OVg3ZlFLQ3dZTVZYOFFDcURoQmFRcEtqdW1EZHNvdG52WC9Ec0ZNUjM3Q0ppSXZWQlFndUVwN01iTnM1NkUxcU4rZitsT3EwZDNwKzlITTRPamlJbVV4Y2t0QUJvTkJyOE9XMHBBajM5T08vYndhOGRWazFhSUVJcWRVSkNDMEQ2a0FrWUhKZGs4ZjRUK2c3SDZJUmtBUk9wRnhLYUp6MDZSZU9Oc2V4RGRPYXlkc29TaFBvRkNaQkkzWkRRUFBCMGNjZUhjekpoYjhmL0hpOVhSMmRzVGwvNTJKVkZnanNrdElWb05WcHNtcjBjUVY3Yys4MXNkQXVOd3ZKeEx3dFdueG9ob1MxazBjanBHQmlUSUhpOWFTbXBHTjZqditEMXFnVVMyZ0lHZGUyTmhTT21pRmIvK2htdlUzL2FRa2hvanJUM0RjRDdzNWR6R20vbWlwdWpDejZadThyazVYT0NHUkthQTQ3Nk50ZzY3NC93ZEhZVC9WalJ3V0ZZUFhtUjZNZFJHaVEwQjlaTnpVQjBjSmhreHh2ZmR4aGVIREJTc3VNcEFSTGFUR2Fsak1QWXhNR1NIM2ZWeEFWSWpPd20rWEZ0RlJMYURQcDJqc2Z2eDgrVjVkaDZuVDIyekYxRko0bG1Ra0szUXJCUEFENmNreW5ydmN1ZUx1NzRiUDVxdURtNnlKYkJWaUNoVGVDb2I0TnRyL3dSWGk3dWNrZEJSR0FvTnFldmdKMldQakpUMFArT0NmNW54aHVTbmdTMnhxQ3V2YkVzZFk3Y01hd2FFcHFGeGFObVlHU3ZRWExIYU1HY3B5ZGdISzNDeEFvSnpjQzRwS0ZZUEhLNjNERllXVGRsQ2JxR1JNZ2R3eW9ob1p2Uk95SU9mNXIybXR3eFRPSmdyOGVXdWF2Z2FRVjllMnVEaERiQzE4MExINlMvSmNqdG9HSVQ3Qk9BVGJPWFE2UFJ5QjNGcWlDaGYwT3IwZUl2TDYyQXY0ZTMzRkhNWm1CTUF1WVBueXgzREt1Q2hQNk5tY2xqMGJkenZOd3hPSk14T2cwOXc3cktIY05xSUtIeDZ4MTBwbFk2c21ic3RGcThOK3RObWpuK0d5UTBnTXdKOCtIazBFYnVHQllUNGh1SXBhbnBjc2V3Q2xRdmRNK3dybmk2KzVOeXgrRE50RUdqYVNnUEpEUitOMmFXM0JFRVFhdlJZdkhJR1hMSGtCMVZDOTI1WFNlYlBCRms0Nm5ZM3ZCd2RwVTdocXlvV3VqcGc4YklIVUZRN08xMEdOZEgzWmZGVlN1MFZxTlY1T3pxU2YyZmxUdUNyS2hXNlBoT1hlRGo1aWwzRE1HSkN1cUlFTjlBdVdQSWhtcUY3cVhnaXhGaXJCZGlLNmhXYUd1NnoxbG9ZdHFIeXgxQk5sUXJkTEJQZ053UlJDTThJRVR1Q0xLaFdxSGRuWlE3UDgvVFJmeDFRNndWMVFxdDVGV0oxSHhmaDJxRjFrQzU5eEdyK1I1cDFRcGRkNjllN2dpaVVYZnZudHdSWkVPMVFoZVYzWkE3Z21qY3FiNHJkd1RaVUszUVY4dEs1STRnR2xkdlhaYzdnbXlvVnVpQzBtSlI2ODh1emtOQ3h2TkkvdjJqMmVQajFpMUFRc2J6MkgvK3FLakh6aXJNRnJWK2EwYTFRdTg4dmc4UEdocEVxLysvdjl5RS9OSWlYTDMxNkp1ZzVQWk41SmNXWWQydUxhSWRGd0QyWlAwa2F2M1dqR3FGTGk0dnhYZG5Eb3RTOTRuYzgvanU3SThBQUozUkRQS0hzOGxQNUo3SEQ1ZE9pM0xzYzRVNXlDbk9GNlZ1VzBDMVFnUEF1dDFiME5Bb2ZDdTljdnQ3VGEvMXVrZENHeS80dU95djYwWDVobGk3ODJQQjY3UWxWQzMwK2NMTCtPdmhyd1d0YzhmeGZUaDI1VnpUejY1R0s0WTZHVjN3dUhnMUY1L3MvMzlCajczdjNGRjhlK1lIUWV1ME5WUXROQUNzMkw3aHNYNHVINHJMUzdGazI1ckh0aGxmWW5kcmRybDk1UmZ2SWJzNFQ1QmpsOXkraVhrZlpRcFNseTJqZXFFcnF1NWkrc1kzVUYxWHk2dWVxcm9hVEY2L0JCVlZqNDhCdXpzOW1oTFZYT2phK2pyTTJMZ1V0NnNxZVIyNzNIQUhxV3RmeGEzSzI3enFVUUtxRnhvQXNncHlNSGJ0Zk55cE5saTBmMldOQWMrdlc0Z0x2MXhwVVJiZzZkdjAyc2UxNVlTQ0t5V0ZTRjN6cXNYSHppOHR3ck9yMG5INVdvRkYreXNORXZvM1R1WmVRTXFLNlRpU2M1YlRmdWNMTCtQcGxXazRidFJ2TmliQTY1SFFnVWF2alRsWG1JUEJLMll3L2tHWVl0ZUovUml5Y2lhdWxCUnkyay9KV1ArcWhCSlNVRnFNVVcvUHhkRDRma2hMVGtWaVpCenI4d2d2WHl2QTVqM2I4Zm4zWCtGK3d3UFdPb084L0p0ZUIzcXlQMFk1djdRSVQ3K1Zoc245UitEbG9SUFJ6dHVmOFgwUEdocHc5SElXL3ZLdnYrRmJrWVlkYlJrU3VobU5qWTM0K3RRaGZIM3FFTndjWGRDalV6VGErd1RBM2RrVkRZME51RkZSaHJQNWw4eHVGU01DUTV0ZWQvUnZaL0s5OWZmdjRhTjlmOGRIKy82T21QYmhpQTJKYkpyM1dGRlZpZndiUlRoYmtJMjdOVlVXLzM1S2g0UTJRV1dOQVFjdUhPTlZoL0hza2JDQUVOaHB0V2FOUDEvNDVRcm5MZ2hCZldoUjZlRFhEaTV0bkpwKzF1dnMwY0hQZEN0TjhJT0VGcEZlNFMxbmx2Zm9GQzFERXZWQVFvdElRa1JjaTIxUGhNWElrRVE5a05BaW9kRm9rQnliMkdMN2dPaGVNcVJSRHlTMFNNU0ZSS0t0aDArTDdTRytnWWcwR3ZrZ2hJV0VGZ2xUenhJYzBkUDZubitvRkVob0VYQ3cxK081eE1HczVlUDdEbFAxekd3eElhRkZZSEwvRWZCMFpsL3NKZGduQUVPNkpVbVlTRDJRMEFLajFXZ3hiOWlrVnQrM2NNUTBDZEtvRDdwU0tEQU5qUTJJV3poSzdoaXFoVnBvUWxHUTBJU2lJS0VKUlVGQ0U0cUNoQ1lVQlFsTktBb1NtbEFVSkRTaEtFaG9RbEdRMElTaUlLRUpSVUZDRTRxQ2hDWVVCUWxOS0FvU21sQVVKRFNoS0Vob1FsR1EwSVNpSUtFSlJVRkNFNHBDVlpOa3ZWemM4V1NYSGtnSWowUDNEcDNoN2VvQkQyYzN1RGc2b2FhdUZvYmFhaFNYM1VET3RRSmtGV1Rqd0lWaktMeDVyVVU5aHpNL1EyUlFCMUV5QnM3b1ozSUJkUUN3MDJyUko3STcra1IxUjBKNEhBSzlmT0hwNGc2WE5rNjRXMU9GY3NNZEZOMjZqaU9YeitLSFM2ZHhJdmU4S0ZtdEVWVUlIUmtZaXBlR1RFQnFueUhRNit3WjMrUHE2QXhYUjJjRWVQcmlpYkFZVE96M0RJQmZIM0c4OWNBT2JQL3BXOWtYR3RkcDdUQys3ekRNR3o2SmRWbGVMeGQzZUxtNEk2eHRld3lJK1hVZHZZdFhjL0h1VjF1eDY4UUJORFkyU2hsWmNoUXQ5SzlyWkV4RXhwaTB4eDU2eVlXb29JNzR3NlNGY0hkeXhUdTd0d2dia0FQK0h0NzRjRTRtRXNKak9lOGJIUnlHRDlMZndwaUU3ekgzdzB6Wi96REZSTEY5YUwzT0hwKzl1aHB2akgzSllwbXRoUkRmUU94ZC9vbEZNaHN6Tkw0ZnZsbTYyZVNxVHJhT0lvWFdhRFI0ZC9ycmpNdloyaHJPRG83NGRQN2I4UGZ3RnFTK2lNQlFmREJuSmV5MGl2em9sZG5sbURKZ0ZNYWFXQ3p4ZnNNRGZIWHlJTDQ1L1QzTzVGOUMyZDBLMU5iWHdkWFJHYjV1bnVnU0hJWnVIVHBqY0Z3U09yVU5ickgvazB0TkwvVzFac3BpVEJrd3FzWDJySUljcEt5WXp1bDNXWnFhanFpZ2pxemwzNTM5RWRzTzdzQ1ovRXVvckRiQTA4VU52Y0ppTVNQNU9mU0o3TTY0VDc4dVBaR1duSXBOLy9vYnB5eTJnT0tFZG5ad3hPSlI3TkpjdkpxTFdlKy95ZmdVcTNMREhaUWI3aURuV2dIK2NXd3Zsdi9mbnhFVjFCSFRueG9EUTIyMW1MRVphZXZoZzhuOVJ6Q1dOVFkyWXZHMk5kaDJjT2RqMjI5VWxHSDN5UVBZZmZJQS9tdkVOR1NNbnNtNC83emhrN0RsNEE3VTF0Y0pubHRPRlBlOTgwSy9aK0RyNXNWWWR2bGFBVWIrNFdWT0Q2ck1MczdEa20xcnNYblBkcUVpbXMyVWdhTllSMlUyNzluZVF1Ym1yTnYxQ1hZYzM4ZFk1dXZtaFRFSktid3pXaHVLRTNwd0hQc3l0Zk0vWG9YS0dzc2VRU3dIQTJNU0dMZlgxdGRoN2M2UHphb2o4OHYzV1lmcStrVS9ZWEUyYTBWUlFqdlk2NUVZMlkyeDdHVHVCWno2OTBWcEEvSEEyY0VSc2FHUmpHVjd6eDB4KzluZ3Y5d3N3Y2wvWDJBc1M0cU10emlmdGFJb29ZTzgvRm0vb2c5ZVBDRnhHbjRFZWZ1ekRqZWV6ditaVTEybjg1amY3Ky9oemZyL1phc282cVRRMjlXRHRhendaakZyV2VZTDh6RXJaVnlyOVMvZXRnWmJEK3l3SUJsM1RJMFZsNVRmNUZSWHllMWJyR1hlcmg0b3VjMnRQbXRHVVMyMHU1TUxhMW1salYwZGN6UHh1MVRWMVhDcXE2cU9mWVRHemRHWlUxM1dqcUtFTmlXdHE0MTljS1l1VHpzN09IS3F5OW5CaWJYc2JvMzB3NUZpb2lpaHkrOVdzSmFGK0FSSUYwUUF5ZzEzV01zQ3ZIdzUxUlhnMmZKNWlROHBNMVJ3cXN2YXNWaG96WjdyUXVZUWhPTHlVdFRmdjhkWTFyZHpEOWI5bG42K0huN1RrcHIrc1kzZFNzbTE4bEk4YUdoZ0xJdnYwSVZUWGZFZG1kOWZlcWNNZGZmcU9XZVRBa3Y5VWxRTFhWTmZpMk5YempHV0pVWjJRMHo3Y0lrVFdZNmh0aHBaQmRtTVpjbXhpWEJ6Wk85akd4UHNFNEFuT2pFL1gvekg3RE1XNTdOV0ZDVTBBT3pOK29tMTdOM3B2ME1idllPRWFmaHg4T0p4eHUxdDlBNVlaT0x5dmpITFV0TlpIL0o1eU1hR01zMUJjVUovZW1nWGEvOHpOaVFTWHl4NmwvRVozTmJJMWdNN1dMdFFzMVBHc2Q3bjhaQ0Z6MDdGcUY1UE1aYmRyQ3pIUDQ3dDVaM1IydUFsdERYMm93MjExZmpUN3EyczVRbmhzVGorOW5hc2ZuRVJVdUw2b0sySER4enM5ZERyN09IbjdvMkJNUW5vNU4veURqczVLTGw5RTU4ZDJzVllwdEZvc0c1cUJqNmR2eHJKc1lud2NuR0h2WjBPZnU3ZUdONmpQM2E4dGdHdmpVbGpyWHZEMS8rTG12cGFzYUx6Z285WHV0TGlQSTFmVUVkRnpjdjVZTThYNkIwUmgrRTkrak9XdDlFN1lPckEwWmc2Y0xURXliaVQrZVVtSkVYRnM4NWhITkl0aWZOamxnLy9mRktXbTYya2dIZVh3eHBiNlliR0JxUnZYb0VqT1dmbGpzSWJRMjAxSnExZmdoc1ZaWUxVZC9sYUFXYSt0NHgxQkVWdStQcWt1RDcwUTJycjYvRGM2bGV3OFp2UEJaa1lXbFIyQTlsRmVRSWs0MDdoeld0SVhqRU54MWxHY016bG05UGZZMmptTE55dXFoUW9tZldocUhzNW1uTy80UUZXYk4rSTNTY1BZTjZ3U1JnYS95UzBHdlAvaHU4M1BNQ1I3RFA0L1BBL3NmUDR2bGFYRnhDVEd4VmxHUDMyUEV4NGNqam1EcDJJVUw4Z3MvZTllRFVYNjcvYWhwMG45aXQrMW5mVGVBN2ZmblJqU2x2K2FVU21uYmMvK2tmM1JHSkVOMFMzRDRlbml4czhuZDJnczlQQlVGT0ZPOVVHRkpRVzQrZWlYR1FWNUdELythTm0zNlpwakpCVHNKaXcwMnJSSnlvZWZhUGlrUkFSaTBCUHY2YjFSZTVXRzFCdXFFUlIyWFVjdlp5Rnc1ZE84VzdacFlKdmQ2TzBPRThqbU5DQWJVaE5XQ2RDbkl1VkZ1ZHgrUDRsQ0J1Z1NlalM0anpteTBrY3NNWVJEOEw2RWFwMUJrUVk1U0NwQ1M0STdZc29YUTZTbWpBSE1UeDVUR2dodWgwUElha0pVd2pwaDdHM29wNFVrdFFFRTJKNjBVSm9JVnRwZ0tRbUhrZG9INXI3S3Ntd0hVbE5BTko0d0NpMDBLMDBRRktySFRFK2Z5WlBUWW9yMW0ybGRFVlJQWWpWa0xFMXVySmNLYVRXV2gzSThUbTMycldRNHVaL2FyR1ZneFFTbStvU205VlhsbXBHQzRsdHUwalZHcmQyZm1mMnlaOGMwN1JJY090Rmp1NkVPWU1WVm4yRFAvVzFDYTZZZlZJb3hsQWVRWmlMdWY1eEd1VWdxUWs1NE9JZDUyRTdrcHFRRXE2KzhaSlRhZXQ1RU5hRHBRMG5yd3NyMUZvVFlzREhLOTVYQ2tscVFrajQraVNvak5RRklTeEZxSVpSMEhzNXFMVW1MRUhRbVZKQ1ZkUWNhcTJKMWhEbE5tV2hLMndPaVUwMFI4eHZja203Q0NTM2VwR3FPeXBibjVma1ZqNXluRlA5QnlHNEJsSzRLOFJqQUFBQUFFbEZUa1N1UW1DQyIsICJzaXplcyI6ICIxODB4MTgwIiwgInR5cGUiOiAiaW1hZ2UvcG5nIiwgInB1cnBvc2UiOiAiYW55In1dfQ==">
+<title>Poker Trainer</title>
+<style>
+  :root{
+    --bg:#0e1116;--panel:#161b22;--panel2:#1c232d;--line:#2a323d;--txt:#e6edf3;--muted:#9aa7b4;
+    --green:#2ea043;--blue:#2f81f7;--red:#da3633;--amber:#d29922;--felt:#15603a;--felt2:#0c3f26;--purple:#a371f7;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",Arial,sans-serif;}
+  .wrap{max-width:1120px;margin:0 auto;padding:14px;}
+  h1{font-size:19px;margin:0 0 2px;}
+  .sub{color:var(--muted);font-size:12.5px;margin-bottom:12px;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px;}
+  .grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;}
+  @media(max-width:900px){.grid2{grid-template-columns:1fr;}}
+  .setup-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+  .setup-row label{font-size:12px;color:var(--muted);}
+  select,.mini{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:13px;}
+  .opp-config{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px;}
+  .opp-config .oc{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 8px;}
+  .opp-config .oc .t{font-size:11px;color:var(--muted);margin-bottom:3px;}
+  .btn{padding:11px 16px;border:none;border-radius:9px;font-size:14px;font-weight:800;cursor:pointer;color:#fff;}
+  .btn:disabled{opacity:.4;cursor:default;}
+  .btn.start{background:var(--purple);} .btn.fold{background:var(--red);} .btn.check{background:#30363d;}
+  .btn.call{background:var(--blue);} .btn.bet{background:var(--green);} .btn.next{background:#30363d;}
+  .table-wrap{position:relative;width:100%;aspect-ratio:16/10;background:radial-gradient(ellipse at center,var(--felt) 0%,var(--felt2) 75%);
+    border:10px solid #3a2417;border-radius:50%/42%;box-shadow:inset 0 0 60px rgba(0,0,0,.5);}
+  .seat{position:absolute;transform:translate(-50%,-50%);width:110px;text-align:center;}
+  .seat .box{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:4px;}
+  .seat.hero .box{border-color:var(--amber);box-shadow:0 0 0 2px rgba(210,153,34,.35);}
+  .seat.folded{opacity:.4;}
+  .seat.turn .box{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.4);}
+  .pos-badge{display:inline-block;background:#30363d;border-radius:4px;padding:0 5px;font-size:10px;}
+  .arch{font-size:10px;color:var(--muted);}
+  .stack{font-size:10px;color:#7ee787;}
+  .act{font-size:11px;font-weight:700;min-height:13px;}
+  .act.fold{color:var(--muted)} .act.raise,.act.bet{color:#7ee787} .act.call{color:#79c0ff} .act.check{color:#c9d1d9} .act.allin{color:#ff7b72}
+  .cards{display:flex;gap:2px;justify-content:center;margin:2px 0;}
+  .pcard{width:22px;height:30px;border-radius:3px;background:#fff;color:#111;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:12px;border:1px solid #ccc;line-height:1;}
+  .pcard.back{background:repeating-linear-gradient(45deg,#3b4654,#3b4654 4px,#2a323d 4px,#2a323d 8px);}
+  .pcard.s{color:#111}.pcard.h{color:#d12}.pcard.d{color:#1565d8}.pcard.c{color:#1a7a35}
+  .hero-cards .pcard{width:30px;height:42px;font-size:17px;}
+  .dealer-btn{position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;color:#111;font-weight:800;font-size:10px;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);border:1px solid #999;}
+  .center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;width:60%;}
+  .board{display:flex;gap:4px;justify-content:center;min-height:42px;}
+  .board .pcard{width:30px;height:42px;font-size:17px;}
+  .potline{font-size:13px;color:#cfe;margin-top:6px;}
+  .scn{font-size:11px;color:#fff;background:rgba(0,0,0,.35);padding:3px 9px;border-radius:14px;margin-top:5px;display:inline-block;}
+  .equity-bar{height:10px;background:#30363d;border-radius:6px;overflow:hidden;margin:4px 0;}
+  .equity-bar > div{height:100%;background:linear-gradient(90deg,var(--red),var(--amber),var(--green));}
+  .controls{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+  .controls .btn{flex:1 1 90px;min-width:80px;font-size:13px;padding:10px 8px;}
+  .status{font-size:13px;color:var(--muted);margin-top:8px;min-height:18px;}
+  .stats{display:flex;gap:8px;}
+  .stat{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:8px;text-align:center;}
+  .stat .v{font-size:18px;font-weight:800}.stat .l{font-size:10.5px;color:var(--muted)}
+  .report{font-size:13px;}
+  .street-block{border:1px solid var(--line);border-radius:9px;padding:9px;margin-bottom:8px;background:var(--panel2);}
+  .street-block h4{margin:0 0 5px;font-size:13px;}
+  .dec{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px dashed #2a323d;font-size:12.5px;}
+  .dec:first-of-type{border-top:none;}
+  .v-ok{color:#7ee787;font-weight:700} .v-bad{color:#ff7b72;font-weight:700} .v-meh{color:var(--amber);font-weight:700}
+  .why{color:var(--muted);font-size:11.5px;margin-top:2px;}
+  .tag{font-size:10px;padding:1px 6px;border-radius:10px;}
+  .tag.gto{background:#1f6f33;color:#cffbd6} .tag.exp{background:#5a3d8a;color:#e7d6ff}
+  .foot{font-size:11px;color:var(--muted);line-height:1.5;margin-top:6px;}
+  .hidden{display:none;}
+  .langbtns{display:flex;gap:10px;margin-top:12px;}
+.rangegrid{border-collapse:collapse;width:100%;table-layout:fixed;margin-top:4px;}.rangegrid td{border:1px solid #0b0e12;text-align:center;font-size:8px;height:15px;padding:0;color:#0b0e12;font-weight:700;}td.g-raise{background:#2ea043;}td.g-mix{background:#d29922;}td.g-call{background:#2f81f7;color:#fff;}td.g-fold{background:#2a323d;color:#5b6772;}td.g-hl{outline:2px solid #fff;outline-offset:-2px;}.gridhdr{font-size:11px;color:var(--muted);margin-top:8px;}.gridleg{font-size:9px;color:var(--muted);margin-top:3px;}.gsw{display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:middle;margin:0 2px 0 6px;}.gsw.g-raise{background:#2ea043}.gsw.g-mix{background:#d29922}.gsw.g-call{background:#2f81f7}.gsw.g-fold{background:#2a323d}
+html{-webkit-text-size-adjust:100%;}body{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;}.wrap{padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom));padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));}.btn{touch-action:manipulation;user-select:none;-webkit-user-select:none;}.langbtns .btn,.controls .btn,.btn.next,.btn.start{min-height:46px;}@media (max-width:1024px){.controls .btn{flex:1 1 110px;font-size:15px;padding:14px 10px;}h1{font-size:22px;}.sub{font-size:13.5px;}.stat .v{font-size:20px;}.stat .l{font-size:12px;}.act,.arch,.stack{font-size:11px;}.pos-badge{font-size:11px;}}@media (max-width:560px){.seat{width:86px;}.pcard{width:18px;height:25px;font-size:10px;}.hero-cards .pcard{width:26px;height:37px;font-size:15px;}.board .pcard{width:26px;height:37px;font-size:15px;}.controls .btn{flex:1 1 72px;font-size:13px;padding:12px 6px;}.rangegrid td{font-size:7px;height:13px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="appTitle">Poker Trainer</h1>
+  <div class="sub" id="appSub"></div>
+
+  <!-- LANGUAGE PICK -->
+  <div class="card" id="langPick">
+    <div style="font-size:16px;font-weight:700;">בחר שפה &nbsp;/&nbsp; Choose language</div>
+    <div class="langbtns">
+      <button class="btn start" id="langHe">עברית</button>
+      <button class="btn start" id="langEn">English</button>
+    </div>
+  </div>
+
+  <!-- SETUP -->
+  <div class="card hidden" id="setup">
+    <div class="setup-row">
+      <label><span id="lblPlayers"></span>
+        <select id="tablesize"><option>9</option><option>8</option><option>7</option><option>6</option><option>5</option><option>4</option><option>3</option><option>2</option></select>
+      </label>
+      <label><span id="lblStyle"></span>
+        <select id="defaultarch"><option value="standard"></option><option value="loose"></option><option value="tight"></option><option value="aggressive"></option></select>
+      </label>
+      <label><span id="lblOpen"></span> <select id="opensize"><option value="2.5">2.5bb</option><option value="3">3bb</option></select></label>
+      <button class="btn start" id="applyDefault"></button>
+    </div>
+    <div class="opp-config" id="oppConfig"></div>
+    <div style="margin-top:12px;"><button class="btn start" id="startGame"></button></div>
+    <div class="foot" id="setupFoot"></div>
+  </div>
+
+  <!-- GAME -->
+  <div id="game" class="hidden">
+    <div class="stats" style="margin-bottom:12px;">
+      <div class="stat"><div class="v" id="st-hands">0</div><div class="l" id="lblHands"></div></div>
+      <div class="stat"><div class="v" id="st-pf">—</div><div class="l" id="lblPF"></div></div>
+      <div class="stat"><div class="v" id="st-pp">—</div><div class="l" id="lblPP"></div></div>
+      <div class="stat"><div class="v" id="st-bank" style="color:#7ee787">0</div><div class="l" id="lblBank"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="table-wrap" id="table"></div>
+        <div class="equity-bar"><div id="eqfill" style="width:0%"></div></div>
+        <div class="status" id="eqtext">—</div>
+        <div class="controls" id="controls"></div>
+        <div class="status" id="status"></div>
+        <div id="rangeGrid"></div>
+        <button class="btn next" id="nextHand" style="width:100%;margin-top:10px;"></button>
+      </div>
+      <div class="card">
+        <strong id="lblAnalysis"></strong>
+        <div class="report" id="report"></div>
+        <div id="leaksPanel" style="margin-top:10px;"></div>
+        <div id="progressPanel" style="margin-top:10px;"></div>
+      </div>
+    </div>
+    <div class="foot"><span id="legendFoot"></span> <button class="mini" id="backSetup" style="float:inline-end;cursor:pointer;"></button></div>
+  </div>
+</div>
+
+<script>
+/* ===================== i18n ===================== */
+const STR={
+  he:{
+    title:'מאמן פוקר — סימולציית יד מלאה',
+    sub:'פריפלופ מדורג מול GTO • אחרי הפלופ: אקוויטי אמיתי מודע-טווח (מונטה-קרלו) + משוב אקספלויטטיבי מבוסס-EV מול סגנון היריב.',
+    players:'מספר שחקנים:',defStyle:'סגנון ברירת מחדל לכולם:',defOpen:'גודל פתיחה ברירת מחדל:',applyAll:'החל על כל היריבים',start:'התחל לשחק ▶',
+    stylesHelp:'<b>הסגנונות:</b> משוחרר = טווח רחב, משווה הרבה, כמעט לא מקפל. מהודק = טווח צר, מקפל הרבה. סטנדרט = טווחי GTO מאוזנים. אגרסיבי = מעלה/מהמר יותר מאשר משווה, מבלף הרבה.',
+    arch:{standard:'סטנדרט',loose:'משוחרר',tight:'מהודק',aggressive:'אגרסיבי'},
+    opponent:i=>'יריב '+i,
+    statHands:'ידיים',statPF:'דיוק פריפלופ',statPP:'משוב פוסטפלופ ✓',statBank:'רווח/הפסד (bb)',
+    analysis:'ניתוח היד',reportPlaceholder:'שחק יד עד הסוף כדי לקבל ניתוח רחוב-אחר-רחוב.',nextHand:'יד הבאה ▶',settings:'⚙ הגדרות',
+    legend:'<span class="tag gto">GTO</span> = מדויק מול טבלה. <span class="tag exp">אקספלויט</span> = משוב כיווני מבוסס אקוויטי מודע-טווח + יחסי קופה + סגנון יריב (לא פלט סולבר).',
+    you:'אתה',
+    streets:['פריפלופ','פלופ','טרן','ריבר'],
+    cats:['קלף גבוה','זוג','שני זוגות','שלישייה','רצף','פלאש','פול האוס','רביעייה','רצף פלאש'],
+    act:{fold:'פולד',call:'קול',check:"צ'ק",raise:'רייז',bet:'בט',allin:'אול-אין',sb:'SB',bb:'BB'},
+    noFlop:'— טרם חולק פלופ —',
+    pot:x=>'קופה '+x+'bb',
+    equityYou:x=>'אקוויטי שלך: '+x+'%',
+    potOddsTxt:x=>' • יחסי קופה להשוואה: '+x+'%',
+    status:(pot,tc)=>'התור שלך • קופה '+pot+'bb • '+(tc>0?('להשלמה '+tc+'bb'):'אין הימור מולך'),
+    btn:{fold:'קיפול',call:x=>'השוואה ('+x+')',check:"צ'ק",raiseBB:x=>'רייז '+x+'bb',
+      thirdPot:x=>'⅓ פוט ('+x+')',twoThird:x=>'⅔ פוט ('+x+')',potBet:x=>'פוט ('+x+')',onePtFive:x=>'1.5× פוט ('+x+')',
+      allin:x=>'אול-אין ('+x+')',raiseTo:x=>'רייז ל-'+x,raisePotTo:x=>'רייז פוט ל-'+x},
+    verdict:{ok:'✔ נכון',meh:'~ סביר',bad:'✘ טעות'},
+    chose:'בחרת:',recommend:'המלצה:',equityWord:'אקוויטי',tagGTO:'GTO',tagExp:'אקספלויט',
+    recWord:{raise:'העלאת ערך',call:'השוואה',fold:'קיפול'},
+    recMapPF:{raise:'3-בט',call:'השוואה',fold:'קיפול'},
+    actFull:{fold:'קיפול',check:"צ'ק",call:'השוואה',bet:'הימור',raise:'העלאה',mix:'פתיחה/קיפול'},
+    why:{
+      bbNoRaise:"ב-BB ללא העלאה — רואים פלופ בחינם. צ'ק הוא הנכון.",
+      bbFoldExtra:' לעולם לא מקפלים יד חינמית.',
+      openIn:(h,p)=>h+' בטווח הפתיחה מ-'+p+'. הנכון: פתיחה.',
+      openInCall:' (אין לימפ ב-GTO).',openInFold:' קיפלת יד פותחת.',
+      openMix:(h,p)=>h+' יד גבולית מ-'+p+' — נפתחת בתדירות חלקית. גם פתיחה וגם קיפול תקינים; לעולם לא לימפ.',openSize:' (פתיחה סטנדרטית ~2-2.5bb)',tbSize:' (3-בט מומלץ ~3× עם פוזיציה, ~4× בלי)',
+      openOut:(h,p)=>h+' מחוץ לטווח הפתיחה מ-'+p+'. הנכון: קיפול.',
+      facingRaise:(h,p,r)=>'מול פתיחה, עם '+h+' ב-'+p+': '+r+'.',
+      postBet:(eq,od,r)=>'אקוויטי '+eq+'% מול יחסי קופה '+od+'% ← '+r+'.',
+      exLoose:' מול משוחרר: כמעט לא מבלף — אם הוא מהמר, לרוב יש לו יד; כבד את האקוויטי.',
+      exAggro:' מול אגרסיבי: הוא מהמר רחב — אפשר להשוות מעט רחב יותר מיחסי הקופה.',
+      exTight:' מול מהודק: הימור = חוזק. כבד אגרסיה וקפל יותר.',
+      postStrong:eq=>'אקוויטי '+eq+'%. מספיק חזק להימור ערך.',
+      postWeak:eq=>'אקוויטי '+eq+"%. חלש מדי להימור ערך — צ'ק.",
+      exLooseCheck:' מול משוחרר: המר על ערך דק, אל תבלף (הוא לא מקפל).'
+    },
+    headFold:w=>'כולם קיפלו — '+w+' זוכה בקופה.',
+    headShow:(n,c)=>'שואודאון — '+n+' זוכה עם '+c+'.',
+    reportFoot:'פריפלופ = ציון מדויק מול GTO. פוסטפלופ = משוב כיווני: אקוויטי <b>מודע-טווח</b> (היריבים מוגבלים לטווח לפי סגנון+מיקום+פעולות) מול יחסי קופה. לא פלט סולבר.',
+    leaksTitle:'הדליפות שלך (לפי תדירות)',noLeaks:'אין עדיין טעויות מתועדות. שחק כמה ידיים.',resetBtn:'אפס סטטיסטיקות',
+    leaks:{pfOpenWide:'פתיחה רחבה מדי (מחוץ לטווח)',pfLimp:"לימפ/השוואה בפתיחה (אין לימפ ב-GTO)",pfFoldRange:'קיפול יד שהייתה בטווח פתיחה',pfCallErr:'השוואה שגויה מול העלאה',pfOther:'טעות פריפלופ אחרת',ppCallLight:'השוואה עם אקוויטי נמוך מדי',ppFoldGood:'קיפול עם מספיק אקוויטי',ppBetWeak:'הימור/בלוף חלש מדי',ppMissValue:"פספוס הימור ערך (צ'ק)",ppOther:'טעות פוסטפלופ אחרת'},
+    progTitle:'גרף התקדמות',progNeed:'שחק עוד כמה ידיים כדי לראות מגמה.',progPF:'דיוק פריפלופ',progPP:'משוב פוסטפלופ',progMA:'ממוצע נע',progBank:'רווח/הפסד מצטבר (bb)',gridTitle:'טווח GTO',gridVsRaise:'(מול פתיחה)',gridBB:"BB ללא העלאה — צ'ק (פלופ חינם).",gridRaise:'פתיחה',gridMix:'מעורב',gridCall:'השוואה',gridFold:'קיפול'
+  },
+  en:{
+    title:'Poker Trainer — Full Hand Simulation',
+    sub:'Preflop graded vs GTO • Postflop: real range-aware equity (Monte Carlo) + EV-based exploitative feedback vs opponent style.',
+    players:'Players:',defStyle:'Default style for all:',defOpen:'Default open size:',applyAll:'Apply to all opponents',start:'Start playing ▶',
+    stylesHelp:'<b>Styles:</b> Loose = wide range, calls a lot, rarely folds. Tight = narrow range, folds a lot. Standard = balanced GTO ranges. Aggressive = raises/bets more than calls, bluffs a lot.',
+    arch:{standard:'Standard',loose:'Loose',tight:'Tight',aggressive:'Aggressive'},
+    opponent:i=>'Opponent '+i,
+    statHands:'Hands',statPF:'Preflop accuracy',statPP:'Postflop feedback ✓',statBank:'Profit/Loss (bb)',
+    analysis:'Hand analysis',reportPlaceholder:'Play a hand to the end to get street-by-street analysis.',nextHand:'Next hand ▶',settings:'⚙ Settings',
+    legend:'<span class="tag gto">GTO</span> = exact vs chart. <span class="tag exp">Exploit</span> = directional feedback from range-aware equity + pot odds + opponent style (not solver output).',
+    you:'You',
+    streets:['Preflop','Flop','Turn','River'],
+    cats:['High card','Pair','Two pair','Trips','Straight','Flush','Full house','Quads','Straight flush'],
+    act:{fold:'Fold',call:'Call',check:'Check',raise:'Raise',bet:'Bet',allin:'All-in',sb:'SB',bb:'BB'},
+    noFlop:'— flop not dealt yet —',
+    pot:x=>'Pot '+x+'bb',
+    equityYou:x=>'Your equity: '+x+'%',
+    potOddsTxt:x=>' • Pot odds to call: '+x+'%',
+    status:(pot,tc)=>'Your turn • Pot '+pot+'bb • '+(tc>0?('to call '+tc+'bb'):'no bet to you'),
+    btn:{fold:'Fold',call:x=>'Call ('+x+')',check:'Check',raiseBB:x=>'Raise '+x+'bb',
+      thirdPot:x=>'⅓ pot ('+x+')',twoThird:x=>'⅔ pot ('+x+')',potBet:x=>'Pot ('+x+')',onePtFive:x=>'1.5× pot ('+x+')',
+      allin:x=>'All-in ('+x+')',raiseTo:x=>'Raise to '+x,raisePotTo:x=>'Pot-raise to '+x},
+    verdict:{ok:'✔ Correct',meh:'~ OK',bad:'✘ Mistake'},
+    chose:'You chose:',recommend:'Recommendation:',equityWord:'equity',tagGTO:'GTO',tagExp:'Exploit',
+    recWord:{raise:'value raise',call:'call',fold:'fold'},
+    recMapPF:{raise:'3-bet',call:'call',fold:'fold'},
+    actFull:{fold:'Fold',check:'Check',call:'Call',bet:'Bet',raise:'Raise',mix:'open/fold'},
+    why:{
+      bbNoRaise:'In the BB with no raise — you see the flop for free. Check is correct.',
+      bbFoldExtra:' Never fold a free hand.',
+      openIn:(h,p)=>h+' is in the opening range from '+p+'. Correct: open-raise.',
+      openInCall:' (no limping in GTO).',openInFold:' You folded a hand you should open.',
+      openMix:(h,p)=>h+' is a marginal open from '+p+' — opens at a partial frequency. Raising or folding are both fine; never limp.',openSize:' (standard open ~2-2.5bb)',tbSize:' (3-bet ~3x in position, ~4x out of position)',
+      openOut:(h,p)=>h+' is outside the opening range from '+p+'. Correct: fold.',
+      facingRaise:(h,p,r)=>'Facing an open, with '+h+' in '+p+': '+r+'.',
+      postBet:(eq,od,r)=>'Equity '+eq+'% vs pot odds '+od+'% → '+r+'.',
+      exLoose:' Vs a loose player: barely bluffs — if they bet they usually have it; respect your equity.',
+      exAggro:' Vs an aggressive player: they bet wide — you can call a bit wider than the pot odds.',
+      exTight:' Vs a tight player: a bet means strength. Respect aggression and fold more.',
+      postStrong:eq=>'Equity '+eq+'%. Strong enough to value bet.',
+      postWeak:eq=>'Equity '+eq+'%. Too weak to value bet — check.',
+      exLooseCheck:" Vs a loose player: value bet thin, don't bluff (they won't fold)."
+    },
+    headFold:w=>'Everyone folded — '+w+' wins the pot.',
+    headShow:(n,c)=>'Showdown — '+n+' wins with '+c+'.',
+    reportFoot:'Preflop = exact score vs GTO. Postflop = directional feedback: <b>range-aware</b> equity (opponents constrained by style+position+actions) vs pot odds. Not solver output.',
+    leaksTitle:'Your leaks (by frequency)',noLeaks:'No mistakes logged yet. Play some hands.',resetBtn:'Reset stats',
+    leaks:{pfOpenWide:'Opened too wide (out of range)',pfLimp:'Limped/called preflop (no GTO limp)',pfFoldRange:'Folded a hand in the opening range',pfCallErr:'Wrong call vs a raise',pfOther:'Other preflop mistake',ppCallLight:'Called with too little equity',ppFoldGood:'Folded with enough equity',ppBetWeak:'Bet/bluff too weak',ppMissValue:'Missed a value bet (checked)',ppOther:'Other postflop mistake'},
+    progTitle:'Progress chart',progNeed:'Play a few more hands to see a trend.',progPF:'Preflop accuracy',progPP:'Postflop feedback',progMA:'moving avg',progBank:'Cumulative profit/loss (bb)',gridTitle:'GTO range',gridVsRaise:'(vs open)',gridBB:'BB with no raise — check (free flop).',gridRaise:'Open',gridMix:'Mixed',gridCall:'Call',gridFold:'Fold'
+  }
+};
+let LANG='he', L=STR.he;
+
+/* ===================== CARD / EVALUATOR / EQUITY ===================== */
+const RANKS=['2','3','4','5','6','7','8','9','T','J','Q','K','A'];
+const RVAL={'2':2,'3':3,'4':4,'5':5,'6':6,'7':7,'8':8,'9':9,'T':10,'J':11,'Q':12,'K':13,'A':14};
+const SUITS=['s','h','d','c'];
+const SUITSYM={s:'♠',h:'♥',d:'♦',c:'♣'};
+function makeDeck(){const d=[];for(const r of RANKS)for(const s of SUITS)d.push(r+s);return d;}
+function straightHigh(set){let s=new Set(set);if(s.has(14))s.add(1);for(let hi=14;hi>=5;hi--){let ok=true;for(let k=0;k<5;k++){if(!s.has(hi-k)){ok=false;break;}}if(ok)return hi;}return 0;}
+function enc(cat,tb){let s=cat;for(let i=0;i<5;i++)s=s*15+(tb[i]||0);return s;}
+function eval7(cards){
+  const cnt={},bySuit={s:[],h:[],d:[],c:[]};
+  for(const c of cards){const v=RVAL[c[0]];cnt[v]=(cnt[v]||0)+1;bySuit[c[1]].push(v);}
+  let flushSuit=null;for(const su of SUITS)if(bySuit[su].length>=5)flushSuit=su;
+  if(flushSuit){const sf=straightHigh(new Set(bySuit[flushSuit]));if(sf)return enc(8,[sf]);}
+  const bc={1:[],2:[],3:[],4:[]};
+  Object.keys(cnt).map(Number).forEach(v=>bc[cnt[v]].push(v));
+  bc[4].sort((a,b)=>b-a);bc[3].sort((a,b)=>b-a);bc[2].sort((a,b)=>b-a);bc[1].sort((a,b)=>b-a);
+  if(bc[4].length){const q=bc[4][0];const k=[...bc[3],...bc[2],...bc[1]].filter(x=>x!==q).sort((a,b)=>b-a)[0];return enc(7,[q,k]);}
+  if(bc[3].length>=1&&(bc[3].length>=2||bc[2].length>=1)){const t=bc[3][0];const p=bc[3].length>=2?bc[3][1]:bc[2][0];return enc(6,[t,p]);}
+  if(flushSuit){const top=[...bySuit[flushSuit]].sort((a,b)=>b-a).slice(0,5);return enc(5,top);}
+  const st=straightHigh(new Set(Object.keys(cnt).map(Number)));if(st)return enc(4,[st]);
+  if(bc[3].length){const t=bc[3][0];const ks=[...bc[2],...bc[1]].filter(x=>x!==t).sort((a,b)=>b-a).slice(0,2);return enc(3,[t,...ks]);}
+  if(bc[2].length>=2){const p1=bc[2][0],p2=bc[2][1];const k=[...bc[3],...bc[2],...bc[1]].filter(x=>x!==p1&&x!==p2).sort((a,b)=>b-a)[0];return enc(2,[p1,p2,k]);}
+  if(bc[2].length===1){const p=bc[2][0];const ks=bc[1].filter(x=>x!==p).sort((a,b)=>b-a).slice(0,3);return enc(1,[p,...ks]);}
+  return enc(0,bc[1].sort((a,b)=>b-a).slice(0,5));
+}
+function catOf(score){return Math.floor(score/Math.pow(15,5));}
+function equity(hero,board,nOpp,iters){
+  if(nOpp<=0)return 1;
+  const dead=new Set([...hero,...board]);
+  const full=makeDeck().filter(c=>!dead.has(c));
+  let win=0;
+  for(let it=0;it<iters;it++){
+    const pool=full.slice();
+    for(let i=pool.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[pool[i],pool[j]]=[pool[j],pool[i]];}
+    let idx=0;const b=board.slice();while(b.length<5)b.push(pool[idx++]);
+    const hs=eval7([...hero,...b]);
+    let beat=false,tie=1;
+    for(let o=0;o<nOpp;o++){const oc=[pool[idx++],pool[idx++]];const sc=eval7([...oc,...b]);if(sc>hs){beat=true;break;}else if(sc===hs)tie++;}
+    if(!beat)win+=1/tie;
+  }
+  return win/iters;
+}
+
+/* ===================== CHEN ===================== */
+function chen(c1,c2){
+  const v1=RVAL[c1[0]],v2=RVAL[c2[0]];const hi=Math.max(v1,v2),lo=Math.min(v1,v2);
+  const pts=v=>({14:10,13:8,12:7,11:6}[v]||v/2);
+  let s;
+  if(v1===v2){s=Math.max(5,pts(v1)*2);}
+  else{s=pts(hi);if(c1[1]===c2[1])s+=2;const gap=hi-lo-1;if(gap===1)s-=1;else if(gap===2)s-=2;else if(gap===3)s-=4;else if(gap>=4)s-=5;if(gap<=1&&hi<12)s+=1;}
+  return Math.max(-2,Math.min(20,s));
+}
+function chenNorm(c1,c2){return (chen(c1,c2)+2)/22;}
+
+/* ===================== RANGE-AWARE EQUITY ===================== */
+const COMBO=h=>h.length===2?6:(h[2]==='s'?4:12);
+const ALL_HANDS=(function(){
+  const out=[];
+  for(let i=RANKS.length-1;i>=0;i--)for(let j=RANKS.length-1;j>=0;j--){
+    const r1=RANKS[i],r2=RANKS[j];
+    if(i===j)out.push({hand:r1+r1,cn:chenNorm(r1+'s',r1+'h')});
+    else if(i>j){out.push({hand:r1+r2+'s',cn:chenNorm(r1+'s',r2+'s')});out.push({hand:r1+r2+'o',cn:chenNorm(r1+'s',r2+'h')});}
+  }
+  return out;
+})();
+const SORTED=ALL_HANDS.slice().sort((a,b)=>b.cn-a.cn);
+(function(){let cum=0;for(const h of SORTED){const w=COMBO(h.hand);h.cumLo=cum/1326;cum+=w;h.cumHi=cum/1326;}})();
+function topFraction(f){const s=new Set();for(const h of SORTED){if(h.cumLo<f)s.add(h.hand);else break;}return s;}
+function bandFraction(f1,f2){const s=new Set();for(const h of SORTED){if(h.cumHi>f1&&h.cumLo<f2)s.add(h.hand);}return s;}
+function cnCutoff(f){f=Math.min(0.98,Math.max(0.01,f));for(const h of SORTED){if(h.cumHi>=f)return h.cn;}return 0;}
+const FREQ={standard:{open:0.20,tb:0.05,vpip:0.22},loose:{open:0.16,tb:0.05,vpip:0.50},tight:{open:0.12,tb:0.025,vpip:0.13},aggressive:{open:0.30,tb:0.11,vpip:0.34}};
+function posMult(grp){return {BUTTON:1.6,CUTOFF:1.3,MIDDLE:1.0,SB:1.2,BB:1.0,EARLY:0.7}[grp]||1.0;}
+function postAggThr(p){return {loose:0.45,aggressive:0.40,standard:0.55,tight:0.62}[p.arch]||0.5;}
+function oppRange(p){
+  if(!p.pfAction||p.pfAction==='bb')return null;
+  const F=FREQ[p.arch]||FREQ.standard, m=posMult(p.grp);
+  const cap=x=>Math.min(0.92,x);
+  if(p.pfAction==='3bet')return topFraction(cap(F.tb*Math.min(m,1.3)));
+  if(p.pfAction==='raise')return topFraction(cap(F.open*m));
+  if(p.pfAction==='call')return bandFraction(F.tb*Math.min(m,1.3),cap(F.vpip*m));
+  if(p.pfAction==='limp')return bandFraction(F.open*m,cap(F.vpip*m));
+  return null;
+}
+function pickAvail(alive,used){let c;do{c=alive[(Math.random()*alive.length)|0];}while(used.has(c));return c;}
+function equityRanged(hero,board,opps,iters){
+  const nOpp=opps.length;if(nOpp<=0)return 1;
+  const dead=new Set([...hero,...board]);
+  const alive=makeDeck().filter(c=>!dead.has(c));
+  const validPairs=opps.map(p=>{
+    const rg=oppRange(p);if(!rg)return null;
+    const filt=p.postAggro?postAggThr(p):null;
+    const pairs=[];
+    for(let a=0;a<alive.length;a++)for(let b=a+1;b<alive.length;b++){
+      if(!rg.has(handStr(alive[a],alive[b])))continue;
+      if(filt!=null&&madeStrength([alive[a],alive[b]],board)<filt)continue;
+      pairs.push([alive[a],alive[b]]);
+    }
+    return pairs.length?pairs:null;
+  });
+  let win=0;
+  for(let it=0;it<iters;it++){
+    const used=new Set();const oppCards=[];
+    for(let o=0;o<nOpp;o++){
+      const vp=validPairs[o];let c1,c2;
+      if(vp){let got=false;
+        for(let tr=0;tr<25;tr++){const pr=vp[(Math.random()*vp.length)|0];if(!used.has(pr[0])&&!used.has(pr[1])){c1=pr[0];c2=pr[1];got=true;break;}}
+        if(!got){c1=pickAvail(alive,used);used.add(c1);c2=pickAvail(alive,used);}
+      } else {c1=pickAvail(alive,used);used.add(c1);c2=pickAvail(alive,used);}
+      used.add(c1);used.add(c2);oppCards.push([c1,c2]);
+    }
+    const b=board.slice();while(b.length<5){const c=pickAvail(alive,used);used.add(c);b.push(c);}
+    const hs=eval7([...hero,...b]);
+    let beat=false,tie=1;
+    for(let o=0;o<nOpp;o++){const sc=eval7([...oppCards[o],...b]);if(sc>hs){beat=true;break;}else if(sc===hs)tie++;}
+    if(!beat)win+=1/tie;
+  }
+  return win/iters;
+}
+
+/* ===================== PREFLOP GTO ===================== */
+function expand(tokens){const set=new Set();const val=r=>RVAL[r];const fromVal=v=>RANKS[v-2];
+  for(let t of tokens){t=t.trim();
+    if(t.includes('-')&&!t.endsWith('+')){const[a,b]=t.split('-');const lo=Math.min(val(a[0]),val(b[0])),hi=Math.max(val(a[0]),val(b[0]));for(let v=lo;v<=hi;v++)set.add(fromVal(v)+fromVal(v));}
+    else if(t.endsWith('+')){const c=t.slice(0,-1);if(c.length===2&&c[0]===c[1]){for(let v=val(c[0]);v<=14;v++)set.add(fromVal(v)+fromVal(v));}else{const hi=c[0],lo=c[1],su=c[2];for(let v=val(lo);v<=val(hi)-1;v++)set.add(hi+fromVal(v)+su);}}
+    else set.add(t);}
+  return set;}
+const RFI={
+  EARLY:expand(["55+","A8s+","A5s","A4s","KTs+","QTs+","JTs","T9s","98s","ATo+","KQo"]),
+  MIDDLE:expand(["33+","A4s+","K9s+","Q9s+","J9s+","T8s+","97s+","87s","76s","65s","A9o+","KJo+","QJo"]),
+  CUTOFF:expand(["22+","A2s+","K7s+","Q8s+","J8s+","T8s+","97s+","86s+","76s","65s","54s","A7o+","K9o+","Q9o+","JTo","T9o"]),
+  BUTTON:expand(["22+","A2s+","K2s+","Q5s+","J7s+","T7s+","96s+","86s+","75s+","64s+","54s","43s","A2o+","K7o+","Q8o+","J8o+","T8o+","98o","87o"]),
+  SB:expand(["22+","A2s+","K4s+","Q6s+","J7s+","T7s+","97s+","86s+","75s+","65s","54s","A4o+","K8o+","Q9o+","J9o+","T9o"])
+};
+const RFI_MIX={
+  EARLY:expand(["22-44","A7s","A6s","A3s","A2s","K9s","Q9s","J9s","87s","76s","A9o","KJo","QJo"]),
+  MIDDLE:expand(["22","A2s","A3s","K8s","Q8s","J8s","T7s","54s","A8o","A7o","KTo","QTo","JTo"]),
+  CUTOFF:expand(["K5s","K6s","Q7s","J7s","T7s","96s","85s","75s","64s","43s","A5o","A6o","K8o","Q8o","J9o","98o"]),
+  BUTTON:expand(["Q4s","Q3s","J6s","T6s","95s","85s","74s","63s","53s","K6o","K5o","Q7o","J7o","T7o","97o","76o","86o"]),
+  SB:expand(["K2s","K3s","Q5s","J6s","T6s","96s","85s","64s","43s","A3o","A2o","K7o","Q8o","J8o","T8o","98o"])
+};
+const VS={IP:{tb:expand(["QQ+","AKs","AKo","A5s","A4s"]),call:expand(["22-JJ","AQs","AJs","ATs","KQs","KJs","QJs","JTs","T9s","98s","76s","65s","AQo"])},
+          BL:{tb:expand(["TT+","AQs+","AKo","A5s","A4s","KJs"]),call:expand(["22-99","AJs","ATs","A9s","KQs","QJs","JTs","T9s","98s","87s","76s","65s","KQo","AQo","AJo"])}};
+function handStr(c1,c2){let a=c1,b=c2;if(RVAL[c2[0]]>RVAL[c1[0]]){a=c2;b=c1;}if(c1[0]===c2[0])return c1[0]+c2[0];return a[0]+b[0]+(c1[1]===c2[1]?'s':'o');}
+
+/* ===================== POSTFLOP HAND STRENGTH ===================== */
+function catPairRank(hole,board){const cnt={};[...hole,...board].forEach(c=>cnt[RVAL[c[0]]]=(cnt[RVAL[c[0]]]||0)+1);let best=0;for(const v in cnt)if(cnt[v]===2&&+v>best)best=+v;return best;}
+function madeStrength(hole,board){
+  if(board.length===0)return chenNorm(hole[0],hole[1]);
+  const score=eval7([...hole,...board]);const cat=catOf(score);
+  let base=[0.10,0.42,0.62,0.74,0.85,0.90,0.95,0.99,1.0][cat];
+  if(cat===1){
+    const bvals=board.map(c=>RVAL[c[0]]);const top=Math.max(...bvals);
+    const hv=hole.map(c=>RVAL[c[0]]);const pairv=catPairRank(hole,board);
+    if(pairv>=top)base=0.55;else if(pairv>=top-2)base=0.42;else base=0.30;
+    if(Math.max(...hv)>=14&&pairv<top)base=Math.max(base,0.34);
+  }
+  if(board.length<5){
+    const all=[...hole,...board];
+    const suitCount={};all.forEach(c=>suitCount[c[1]]=(suitCount[c[1]]||0)+1);
+    const fd=Math.max(...Object.values(suitCount))===4;
+    const vals=new Set(all.map(c=>RVAL[c[0]]));if(vals.has(14))vals.add(1);
+    let outs=0;for(let x=1;x<=14;x++){if(vals.has(x))continue;const t=new Set(vals);t.add(x);if(straightHigh(t))outs++;}
+    if(fd)base=Math.max(base,0.62)+0.05;
+    if(outs>=2)base+=0.13;else if(outs===1)base+=0.06;
+  }
+  return Math.min(1,base);
+}
+
+/* ===================== ARCHETYPES (postflop) ===================== */
+const ARCH={
+  standard:{bet:.55,call:.55,raise:.78,bluff:.12,foldBias:0},
+  loose:{bet:.62,call:.30,raise:.88,bluff:.04,foldBias:-0.18},
+  tight:{bet:.60,call:.66,raise:.85,bluff:.02,foldBias:0.15},
+  aggressive:{bet:.45,call:.50,raise:.60,bluff:.30,foldBias:-0.08}
+};
+
+/* ===================== STATE ===================== */
+let cfg={size:9,opens:2.5,arch:[],archSaved:null};
+let G=null, stats={hands:0,pf:0,pfc:0,pp:0,ppc:0,bank:0,leaks:{},leakChips:0,pfHist:[],ppHist:[],bankHist:[]};
+function defStats(){return {hands:0,pf:0,pfc:0,pp:0,ppc:0,bank:0,leaks:{},leakChips:0,pfHist:[],ppHist:[],bankHist:[]};}
+function loadStats(){try{const j=localStorage.getItem('pkrStats');if(j){stats=Object.assign(defStats(),JSON.parse(j));if(!stats.leaks)stats.leaks={};}}catch(e){}}
+function saveStats(){try{localStorage.setItem('pkrStats',JSON.stringify(stats));}catch(e){}}
+function leakOf(street,act,rec){
+  if(street===0){
+    if(rec==='fold'&&(act==='raise'||act==='bet'))return 'pfOpenWide';
+    if(rec==='raise'&&act==='call')return 'pfLimp';
+    if(rec==='raise'&&act==='fold')return 'pfFoldRange';
+    if(act==='call')return 'pfCallErr';
+    return 'pfOther';
+  }
+  if(rec==='fold'&&act==='call')return 'ppCallLight';
+  if((rec==='call'||rec==='raise')&&act==='fold')return 'ppFoldGood';
+  if(rec==='check'&&(act==='bet'||act==='raise'))return 'ppBetWeak';
+  if(rec==='bet'&&act==='check')return 'ppMissValue';
+  return 'ppOther';
+}
+function resetStats(){stats=defStats();saveStats();updateStats();renderLeaks();renderProgress();}
+function renderLeaks(){
+  const el=$('leaksPanel');if(!el||!L)return;
+  const entries=Object.keys(stats.leaks).map(k=>[k,stats.leaks[k]]).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  let h='<div class="street-block"><h4>'+L.leaksTitle+'</h4>';
+  if(!entries.length){h+='<div class="why">'+L.noLeaks+'</div>';}
+  else{const max=entries[0][1];entries.forEach(e=>{const pct=Math.round(e[1]/max*100);
+    h+='<div style="margin:5px 0;"><div style="display:flex;justify-content:space-between;font-size:12px;"><span>'+(L.leaks[e[0]]||e[0])+'</span><b>'+e[1]+'</b></div>'+
+       '<div style="height:6px;background:#30363d;border-radius:4px;overflow:hidden;"><div style="height:100%;width:'+pct+'%;background:var(--red);"></div></div></div>';});}
+  h+='<div style="margin-top:8px;"><button class="mini" id="resetStatsBtn" style="cursor:pointer;">'+L.resetBtn+'</button></div></div>';
+  el.innerHTML=h;
+  const rb=$('resetStatsBtn');if(rb)rb.onclick=resetStats;
+}
+function maSeries(arr,w){const out=[];for(let i=0;i<arr.length;i++){const s=Math.max(0,i-w+1);let sum=0;for(let j=s;j<=i;j++)sum+=arr[j];out.push(sum/(i-s+1));}return out;}
+function progPoly(series,W,H,color){if(series.length<2)return '';const n=series.length;const pts=series.map((v,i)=>((i/(n-1))*W).toFixed(1)+','+(H-v*H).toFixed(1)).join(' ');return '<polyline fill="none" stroke="'+color+'" stroke-width="2" points="'+pts+'"/>';}
+function renderProgress(){
+  const el=$('progressPanel');if(!el||!L)return;
+  const pf=stats.pfHist||[],pp=stats.ppHist||[],bk=stats.bankHist||[];
+  if(pf.length+pp.length<6){el.innerHTML='<div class="street-block"><h4>'+L.progTitle+'</h4><div class="why">'+L.progNeed+'</div></div>';return;}
+  const W=300,H=110;const win=a=>Math.max(3,Math.min(25,Math.round(a.length/8)));
+  let svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;">';
+  [0,0.5,1].forEach(g=>{const y=H-g*H;svg+='<line x1="0" y1="'+y+'" x2="'+W+'" y2="'+y+'" stroke="#2a323d" stroke-width="1"/><text x="2" y="'+(y-2)+'" fill="#5b6772" font-size="8">'+(g*100)+'%</text>';});
+  svg+=progPoly(maSeries(pp,win(pp)),W,H,'#a371f7')+progPoly(maSeries(pf,win(pf)),W,H,'#2ea043')+'</svg>';
+  let bkSvg='';
+  if(bk.length>1){const mn=Math.min.apply(null,bk.concat(0)),mx=Math.max.apply(null,bk.concat(0));const rng=(mx-mn)||1;const H2=40;
+    const pts=bk.map((v,i)=>((i/(bk.length-1))*W).toFixed(1)+','+(H2-((v-mn)/rng)*H2).toFixed(1)).join(' ');
+    const zy=H2-((0-mn)/rng)*H2;
+    bkSvg='<svg viewBox="0 0 '+W+' '+H2+'" style="width:100%;height:auto;"><line x1="0" y1="'+zy+'" x2="'+W+'" y2="'+zy+'" stroke="#2a323d" stroke-width="1"/><polyline fill="none" stroke="'+(bk[bk.length-1]>=0?'#2ea043':'#da3633')+'" stroke-width="1.5" points="'+pts+'"/></svg>';
+  }
+  el.innerHTML='<div class="street-block"><h4>'+L.progTitle+'</h4>'+
+    '<div class="why" style="margin-bottom:4px;"><span style="color:#2ea043">●</span> '+L.progPF+' &nbsp; <span style="color:#a371f7">●</span> '+L.progPP+' <span style="color:var(--muted)">('+L.progMA+')</span></div>'+
+    svg+(bkSvg?('<div class="why" style="margin:4px 0;">'+L.progBank+'</div>'+bkSvg):'')+'</div>';
+}
+const $=id=>document.getElementById(id);
+function fmt(x){return (Math.round(x*10)/10).toString();}
+function cardHTML(c,cls){return '<div class="pcard '+c[1]+' '+(cls||'')+'">'+c[0]+SUITSYM[c[1]]+'</div>';}
+function backHTML(){return '<div class="pcard back"></div>';}
+
+/* ===================== LANGUAGE ===================== */
+function setArchOptions(sel){[...sel.options].forEach(o=>{o.textContent=L.arch[o.value];});}
+function applyLang(lang){
+  LANG=lang;L=STR[lang];
+  document.documentElement.setAttribute('lang',lang);
+  document.documentElement.setAttribute('dir',lang==='he'?'rtl':'ltr');
+  $('appTitle').textContent=L.title;$('appSub').textContent=L.sub;
+  $('lblPlayers').textContent=L.players;$('lblStyle').textContent=L.defStyle;$('lblOpen').textContent=L.defOpen;
+  $('applyDefault').textContent=L.applyAll;$('startGame').textContent=L.start;$('setupFoot').innerHTML=L.stylesHelp;
+  setArchOptions($('defaultarch'));
+  $('lblHands').textContent=L.statHands;$('lblPF').textContent=L.statPF;$('lblPP').textContent=L.statPP;$('lblBank').textContent=L.statBank;
+  $('lblAnalysis').textContent=L.analysis;$('nextHand').textContent=L.nextHand;$('backSetup').textContent=L.settings;
+  $('legendFoot').innerHTML=L.legend;
+  buildOppConfig();renderReport();renderLeaks();renderProgress();updateStats();renderGrid();
+}
+$('langHe').onclick=()=>{applyLang('he');$('langPick').classList.add('hidden');$('setup').classList.remove('hidden');};
+$('langEn').onclick=()=>{applyLang('en');$('langPick').classList.add('hidden');$('setup').classList.remove('hidden');};
+loadStats();
+
+/* ===================== SETUP ===================== */
+function buildOppConfig(){
+  const n=+$('tablesize').value; const box=$('oppConfig'); box.innerHTML='';
+  const def=$('defaultarch').value; cfg.arch=[];
+  for(let i=0;i<n-1;i++){
+    const cur=cfg.archSaved&&cfg.archSaved[i]?cfg.archSaved[i]:def;
+    cfg.arch.push(cur);
+    const oc=document.createElement('div');oc.className='oc';
+    oc.innerHTML='<div class="t">'+L.opponent(i+1)+'</div><select data-i="'+i+'" class="oppsel">'+
+      '<option value="standard">'+L.arch.standard+'</option><option value="loose">'+L.arch.loose+'</option>'+
+      '<option value="tight">'+L.arch.tight+'</option><option value="aggressive">'+L.arch.aggressive+'</option></select>';
+    box.appendChild(oc);oc.querySelector('select').value=cur;
+  }
+  box.querySelectorAll('.oppsel').forEach(s=>s.onchange=e=>{cfg.arch[+e.target.dataset.i]=e.target.value;});
+}
+$('tablesize').onchange=buildOppConfig;
+$('applyDefault').onclick=()=>{const def=$('defaultarch').value;cfg.archSaved=null;buildOppConfig();cfg.arch=cfg.arch.map(()=>def);$('oppConfig').querySelectorAll('.oppsel').forEach(s=>s.value=def);};
+$('startGame').onclick=()=>{cfg.size=+$('tablesize').value;cfg.opens=+$('opensize').value;cfg.archSaved=cfg.arch.slice();$('setup').classList.add('hidden');$('game').classList.remove('hidden');newHand();};
+$('backSetup').onclick=()=>{$('game').classList.add('hidden');$('setup').classList.remove('hidden');};
+$('nextHand').onclick=newHand;
+
+/* ===================== POSITIONS ===================== */
+function seatXY(k,n){const cx=50,cy=50,rx=42,ry=39;const ang=(Math.PI/2)+(k*2*Math.PI/n);return {x:cx+rx*Math.cos(ang),y:cy+ry*Math.sin(ang)};}
+function posLabel(seatIdx,btn,n){
+  const off=(seatIdx-btn+n)%n;
+  if(off===0)return {l:'BTN',g:'BUTTON'};
+  if(off===1)return {l:'SB',g:'SB'};
+  if(off===2)return {l:'BB',g:'BB'};
+  if(off===n-1)return {l:'CO',g:'CUTOFF'};
+  if(off>=n-3)return {l:'HJ',g:'MIDDLE'};
+  if(off===n-4&&n>=8)return {l:'LJ',g:'MIDDLE'};
+  const early=['UTG','UTG+1','UTG+2','UTG+3'];
+  return {l:early[off-3]||'EP',g:'EARLY'};
+}
+
+/* ===================== NEW HAND ===================== */
+function newHand(){
+  const n=cfg.size;
+  const deck=makeDeck();for(let i=deck.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[deck[i],deck[j]]=[deck[j],deck[i]];}
+  const btn=(Math.random()*n)|0;const players=[];
+  for(let s=0;s<n;s++){
+    const isHero=(s===0);
+    const archKey=isHero?null:(cfg.arch[(s-1)%cfg.arch.length]||'standard');
+    const pl=posLabel(s,btn,n);
+    players.push({seat:s,isHero,arch:archKey,pos:pl.l,grp:pl.g,cards:[deck.pop(),deck.pop()],
+      stack:100,committed:0,total:0,folded:false,allin:false,toAct:false,lastAct:'',pfAction:null,postAggro:false});
+  }
+  G={n,btn,players,board:[],pot:0,street:0,currentBet:0,minRaise:1,deck,order:[],ptr:0,aggressor:null,log:[],heroEq:0,heroOdds:0,done:false,showCards:false};
+  const sb=players[(btn+1)%n], bb=players[(btn+2)%n];
+  postBlind(sb,0.5,'sb');postBlind(bb,1,'bb');
+  G.currentBet=1;G.minRaise=1;
+  buildOrder(true);renderReport();advance();
+}
+function postBlind(p,amt,code){const a=Math.min(amt,p.stack);p.stack-=a;p.committed=a;p.total+=a;G.pot+=a;p.lastAct=code;}
+function buildOrder(preflop){
+  const n=G.n;const start=preflop?(G.btn+3)%n:(G.btn+1)%n;
+  G.order=[];for(let i=0;i<n;i++)G.order.push((start+i)%n);
+  G.players.forEach(p=>{p.toAct=(!p.folded&&!p.allin);});
+  G.ptr=0;
+}
+function activePlayers(){return G.players.filter(p=>!p.folded);}
+function nextToAct(){
+  const n=G.n;
+  for(let i=0;i<n;i++){const idx=G.order[(G.ptr+i)%n];const p=G.players[idx];if(!p.folded&&!p.allin&&p.toAct){G.ptr=(G.ptr+i)%n;return p;}}
+  return null;
+}
+function nextToActSeat(){const p=nextToAct();return p?p.seat:-1;}
+function advance(){
+  if(activePlayers().length===1)return endHand();
+  const p=nextToAct();
+  if(!p)return nextStreet();
+  render();
+  if(p.isHero){renderControls(p);}
+  else{setTimeout(()=>{oppAct(p);const pi=G.order.indexOf(p.seat);G.ptr=(pi+1)%G.n;advance();},420);}
+}
+
+/* ===================== ACTIONS ===================== */
+function toCall(p){return G.currentBet-p.committed;}
+const PFRANK={bb:0,limp:1,call:2,raise:3,'3bet':4};
+function setPf(p,tag){if(!p.pfAction||PFRANK[tag]>PFRANK[p.pfAction])p.pfAction=tag;}
+function doFold(p){p.folded=true;p.toAct=false;p.lastAct='fold';}
+function doCheck(p){if(G.street===0)setPf(p,'bb');p.toAct=false;p.lastAct='check';}
+function doCall(p){if(G.street===0)setPf(p,G.currentBet>1.0001?'call':'limp');
+  const c=Math.min(toCall(p),p.stack);p.stack-=c;p.committed+=c;p.total+=c;G.pot+=c;p.toAct=false;
+  p.lastAct=c>0?'call':'check';if(p.stack===0){p.allin=true;p.lastAct='allin';}}
+function doBetRaise(p,target){
+  if(G.street===0)setPf(p,G.currentBet>1.0001?'3bet':'raise');else p.postAggro=true;
+  target=Math.min(target,p.committed+p.stack);
+  const add=target-p.committed;p.stack-=add;p.committed=target;p.total+=add;G.pot+=add;
+  const raiseSize=target-G.currentBet;
+  G.currentBet=target;G.minRaise=Math.max(G.minRaise,raiseSize);
+  p.lastAct=(G.street===0?'raise':'bet');
+  G.players.forEach(q=>{if(!q.folded&&!q.allin&&q!==p)q.toAct=true;});
+  p.toAct=false;G.aggressor=p.seat;
+  if(p.stack===0){p.allin=true;p.lastAct='allin';}
+}
+
+/* ===================== OPPONENT AI ===================== */
+function oppAct(p){
+  const A=ARCH[p.arch];const tc=toCall(p);
+  if(G.street===0){
+    const cn=chenNorm(p.cards[0],p.cards[1]);
+    const F=FREQ[p.arch]||FREQ.standard, m=posMult(p.grp);
+    const playCut=cnCutoff(Math.min(0.92,F.vpip*m));
+    const openCut=cnCutoff(Math.min(0.9,F.open*m));
+    const tbCut=cnCutoff(Math.min(0.5,F.tb*Math.min(m,1.3)));
+    const plays=cn>=playCut;
+    if(tc<=0.0001){if(cn>=openCut)return doBetRaise(p,G.currentBet+raiseAmt());return doCheck(p);}
+    const facingRaise=G.currentBet>1.0001;
+    if(!facingRaise){
+      if(!plays)return doFold(p);
+      if(cn>=openCut)return doBetRaise(p,openTo());
+      if(p.arch==='loose')return doCall(p);
+      return doFold(p);
+    } else {
+      if(cn>=tbCut)return doBetRaise(p,threeBetTo());
+      if(cn>=playCut)return doCall(p);
+      if(p.arch==='loose'&&cn>=playCut-0.06)return doCall(p);
+      const odds=tc/(G.pot+tc);
+      if(cn>=odds+0.2+A.foldBias)return doCall(p);
+      return doFold(p);
+    }
+  } else {
+    const hv=madeStrength(p.cards,G.board);
+    if(tc<=0.0001){
+      if(hv>=A.bet)return doBetRaise(p,G.currentBet+raiseAmt());
+      if(Math.random()<A.bluff && hv<0.4)return doBetRaise(p,G.currentBet+raiseAmt());
+      return doCheck(p);
+    } else {
+      const odds=tc/(G.pot+tc);
+      if(hv>=A.raise)return doBetRaise(p,raiseTo());
+      if(hv>=A.call || hv>=odds+0.05+A.foldBias)return doCall(p);
+      if(Math.random()<A.bluff*0.5 && p.stack>tc*3)return doBetRaise(p,raiseTo());
+      return doFold(p);
+    }
+  }
+}
+function openTo(){return cfg.opens;}
+function threeBetTo(){return Math.min(G.currentBet*3,G.currentBet+100);}
+function raiseTo(){return G.currentBet+Math.max(G.minRaise,Math.round(G.pot*0.66*10)/10);}
+function raiseAmt(){return Math.max(1,Math.round(G.pot*0.66*10)/10);}
+
+/* ===================== STREETS ===================== */
+function nextStreet(){
+  G.players.forEach(p=>p.committed=0);
+  G.currentBet=0;G.minRaise=1;G.aggressor=null;
+  if(G.street===0)G.board.push(G.deck.pop(),G.deck.pop(),G.deck.pop());
+  else if(G.street===1||G.street===2)G.board.push(G.deck.pop());
+  G.street++;
+  if(G.street>3)return showdown();
+  buildOrder(false);
+  const canAct=G.players.filter(p=>!p.folded&&!p.allin).length;
+  render();
+  if(canAct<=1){setTimeout(nextStreet,500);return;}
+  advance();
+}
+
+/* ===================== HERO CONTROLS ===================== */
+function clampT(p,t){return Math.min(Math.round(t*10)/10,p.committed+p.stack);}
+function dedupe(arr){const seen=new Set();return arr.filter(o=>{const k=Math.round(o.target*10);if(seen.has(k))return false;seen.add(k);return true;});}
+function betSizes(p){
+  const out=[];const max=p.committed+p.stack;
+  if(G.street===0){[cfg.opens,3,4,6].forEach(x=>{if(x<max)out.push({label:L.btn.raiseBB(fmt(x)),target:x});});}
+  else{
+    const defs=[[0.33,L.btn.thirdPot],[0.66,L.btn.twoThird],[1,L.btn.potBet],[1.5,L.btn.onePtFive]];
+    defs.forEach(d=>{const t=clampT(p,G.pot*d[0]);if(t>0&&t<max)out.push({label:d[1](fmt(t)),target:t});});
+  }
+  out.push({label:L.btn.allin(fmt(max)),target:max});
+  return dedupe(out);
+}
+function raiseSizes(p,tc){
+  const out=[];const max=p.committed+p.stack;
+  if(G.street===0){[3,4].forEach(x=>{const t=clampT(p,G.currentBet*x);if(t<max)out.push({label:L.btn.raiseTo(fmt(t)),target:t});});}
+  else{const t1=clampT(p,G.currentBet*3);const t2=clampT(p,G.currentBet+(G.pot+tc));
+    if(t1<max)out.push({label:L.btn.raiseTo(fmt(t1)),target:t1});
+    if(t2<max&&Math.abs(t2-t1)>0.4)out.push({label:L.btn.raisePotTo(fmt(t2)),target:t2});}
+  out.push({label:L.btn.allin(fmt(max)),target:max});
+  return dedupe(out);
+}
+function renderControls(p){
+  const tc=toCall(p);
+  const opps=activePlayers().filter(q=>!q.isHero);
+  G.heroEq=equityRanged(p.cards,G.board,opps,800);
+  G.heroOdds= tc>0 ? tc/(G.pot+tc) : 0;
+  updateEquityBar();
+  const box=$('controls');box.innerHTML='';
+  const mk=(cls,txt,fn)=>{const b=document.createElement('button');b.className='btn '+cls;b.textContent=txt;b.onclick=fn;box.appendChild(b);};
+  const aggAct=(G.street===0)?'raise':(tc>0?'raise':'bet');
+  if(tc>0){
+    mk('fold',L.btn.fold,()=>heroAction('fold'));
+    mk('call',L.btn.call(fmt(Math.min(tc,p.stack))),()=>heroAction('call'));
+    if(p.stack>tc) raiseSizes(p,tc).forEach(o=>mk('bet',o.label,()=>heroAction(aggAct,o.target)));
+  } else {
+    mk('check',L.btn.check,()=>heroAction('check'));
+    betSizes(p).forEach(o=>mk('bet',o.label,()=>heroAction(aggAct,o.target)));
+  }
+  $('status').textContent=L.status(fmt(G.pot),fmt(tc));
+}
+function heroAction(act,target){
+  const p=G.players[0];
+  grade(p,act);
+  if(act==='fold')doFold(p);
+  else if(act==='check')doCheck(p);
+  else if(act==='call')doCall(p);
+  else if(act==='bet'||act==='raise')doBetRaise(p,target);
+  $('controls').innerHTML='';$('status').textContent='';
+  const pi=G.order.indexOf(p.seat);G.ptr=(pi+1)%G.n;
+  advance();
+}
+
+/* ===================== GRADING ===================== */
+function grade(p,act){
+  const tc=toCall(p);const idx=G.street;
+  if(G.street===0){
+    const facingRaise=G.currentBet>1.0001;
+    const hand=handStr(p.cards[0],p.cards[1]);
+    let rec,verdict='ok',why;
+    if(p.grp==='BB'&&!facingRaise){
+      rec='check';why=L.why.bbNoRaise;
+      verdict=(act==='check'||act==='call')?'ok':(act==='bet'||act==='raise')?'meh':'bad';
+      if(act==='fold'){verdict='bad';why+=L.why.bbFoldExtra;}
+    } else if(!facingRaise){
+      const pure=RFI[p.grp]&&RFI[p.grp].has(hand);
+      const mix=!pure&&RFI_MIX[p.grp]&&RFI_MIX[p.grp].has(hand);
+      if(pure){rec='raise';verdict=(act==='raise')?'ok':(act==='call'?'meh':'bad');
+        why=L.why.openIn(hand,p.pos)+(act==='call'?L.why.openInCall:(act==='fold'?L.why.openInFold:''))+L.why.openSize;}
+      else if(mix){rec='mix';verdict=(act==='raise'||act==='fold')?'ok':(act==='call'?'meh':'ok');
+        why=L.why.openMix(hand,p.pos)+L.why.openSize;}
+      else{rec='fold';verdict=(act==='fold')?'ok':'bad';why=L.why.openOut(hand,p.pos);}
+    } else {
+      const V=(p.grp==='SB'||p.grp==='BB')?VS.BL:VS.IP;
+      rec=V.tb.has(hand)?'raise':(V.call.has(hand)?'call':'fold');
+      verdict='bad';
+      if(act===rec)verdict='ok';
+      else if(rec==='raise'&&act==='call')verdict='meh';
+      else if(rec==='call'&&(act==='fold'||act==='raise'))verdict='meh';
+      else if(rec==='fold'&&act==='raise')verdict='meh';
+      why=L.why.facingRaise(hand,p.pos,L.recMapPF[rec])+L.why.tbSize;
+    }
+    pushLog(idx,act,rec,verdict,why,'gto',null);
+  } else {
+    const eq=G.heroEq, odds=G.heroOdds;
+    const bettorArch=lastAggressorArch();
+    const eqPct=(eq*100).toFixed(0), odPct=(odds*100).toFixed(0);
+    let rec,verdict,why;
+    if(tc>0){
+      const callOK=eq>=odds;
+      rec=(eq>=0.72)?'raise':(callOK?'call':'fold');
+      let ex='';
+      if(bettorArch==='loose')ex=L.why.exLoose;else if(bettorArch==='aggressive')ex=L.why.exAggro;else if(bettorArch==='tight')ex=L.why.exTight;
+      if(act==='call')verdict=callOK?'ok':'bad';
+      else if(act==='fold')verdict=!callOK?'ok':(eq<odds+0.07?'meh':'bad');
+      else if(act==='raise'||act==='bet')verdict=(eq>=0.6)?'ok':'meh';
+      else verdict='meh';
+      why=L.why.postBet(eqPct,odPct,L.recWord[rec])+ex;
+    } else {
+      let thr=0.55, ex='';
+      if(bettorArch==='loose'){thr=0.5;ex=L.why.exLooseCheck;}
+      const valueBet=eq>=thr;
+      rec=valueBet?'bet':'check';
+      if(act==='bet'||act==='raise')verdict=valueBet?'ok':(eq>=0.42?'meh':'bad');
+      else verdict=valueBet?'meh':'ok';
+      why=(valueBet?L.why.postStrong(eqPct):L.why.postWeak(eqPct))+ex;
+    }
+    pushLog(idx,act,rec,verdict,why,'exp',eq);
+  }
+}
+function lastAggressorArch(){const a=G.aggressor;if(a==null)return null;const p=G.players[a];return p&&!p.isHero?p.arch:null;}
+function pushLog(streetIdx,act,rec,verdict,why,tag,eq){
+  G.log.push({streetIdx,act,rec,verdict,why,tag,eq});
+  if(tag==='gto'){stats.pf++;if(verdict==='ok')stats.pfc++;}
+  else{stats.pp++;if(verdict==='ok')stats.ppc++;}
+  if(verdict==='bad'){const lk=leakOf(streetIdx,act,rec);stats.leaks[lk]=(stats.leaks[lk]||0)+1;}
+  (tag==='gto'?stats.pfHist:stats.ppHist).push(verdict==='ok'?1:0);
+  if(stats.pfHist.length>600)stats.pfHist.shift();if(stats.ppHist.length>600)stats.ppHist.shift();
+}
+
+/* ===================== SHOWDOWN ===================== */
+function endHand(){const w=activePlayers()[0];settle([w]);G.done=true;render();finalReport(L.headFold(w.isHero?L.you:w.pos));}
+function showdown(){
+  const act=activePlayers();let best=-1;
+  act.forEach(p=>{p.score=eval7([...p.cards,...G.board]);if(p.score>best)best=p.score;});
+  const winners=act.filter(p=>p.score===best);
+  settle(winners);G.done=true;G.showCards=true;render();
+  const names=winners.map(w=>w.isHero?L.you:w.pos).join(', ');
+  finalReport(L.headShow(names,L.cats[catOf(best)]));
+}
+function settle(winners){const share=G.pot/winners.length;winners.forEach(w=>w.stack+=share);stats.bank+=(G.players[0].stack-100);}
+
+/* ===================== RENDER ===================== */
+const ACTCLS={fold:'fold',call:'call',check:'check',raise:'raise',bet:'bet',allin:'allin',sb:'call',bb:'call'};
+function render(){
+  const t=$('table');t.innerHTML='';const n=G.n;const turnSeat=nextToActSeat();
+  G.players.forEach((p,s)=>{
+    const xy=seatXY(s,n);const div=document.createElement('div');
+    div.className='seat'+(p.isHero?' hero':'')+(p.folded?' folded':'')+((!p.folded&&!p.allin&&p.toAct&&turnSeat===s)?' turn':'');
+    div.style.left=xy.x+'%';div.style.top=xy.y+'%';
+    let cards;
+    if(p.isHero||(G.showCards&&!p.folded))cards='<div class="cards '+(p.isHero?'hero-cards':'')+'">'+cardHTML(p.cards[0])+cardHTML(p.cards[1])+'</div>';
+    else cards='<div class="cards">'+backHTML()+backHTML()+'</div>';
+    const archName=p.isHero?L.you:L.arch[p.arch];
+    const actLabel=p.lastAct?(L.act[p.lastAct]||''):'';
+    div.innerHTML='<div class="box"><span class="pos-badge">'+p.pos+'</span><div class="arch">'+archName+'</div>'+cards+
+      '<div class="stack">'+fmt(p.stack)+'bb</div><div class="act '+(ACTCLS[p.lastAct]||'')+'">'+actLabel+'</div></div>';
+    t.appendChild(div);
+  });
+  const bxy=seatXY(G.btn,n);const db=document.createElement('div');db.className='dealer-btn';db.textContent='D';
+  db.style.left=(bxy.x+(50-bxy.x)*0.22)+'%';db.style.top=(bxy.y+(50-bxy.y)*0.22)+'%';t.appendChild(db);
+  const ci=document.createElement('div');ci.className='center';
+  const boardHTML=G.board.map(c=>cardHTML(c)).join('')||'<span style="color:#cfe;font-size:11px">'+L.noFlop+'</span>';
+  ci.innerHTML='<div class="board">'+boardHTML+'</div><div class="potline">'+L.pot(fmt(G.pot))+'</div><div class="scn">'+L.streets[G.street]+'</div>';
+  t.appendChild(ci);
+  updateStats();renderGrid();
+}
+function updateEquityBar(){
+  $('eqfill').style.width=(G.heroEq*100)+'%';
+  $('eqtext').textContent=L.equityYou((G.heroEq*100).toFixed(0))+(G.heroOdds>0?L.potOddsTxt((G.heroOdds*100).toFixed(0)):'');
+}
+function updateStats(){
+  $('st-hands').textContent=stats.hands;
+  $('st-pf').textContent=stats.pf?Math.round(stats.pfc/stats.pf*100)+'%':'—';
+  $('st-pp').textContent=stats.pp?Math.round(stats.ppc/stats.pp*100)+'%':'—';
+  const b=$('st-bank');b.textContent=(stats.bank>=0?'+':'')+fmt(stats.bank);b.style.color=stats.bank>=0?'#7ee787':'#ff7b72';
+}
+
+/* ===================== REPORTS ===================== */
+function actionForGrid(hand,grp,facingRaise){
+  if(facingRaise){const V=(grp==='SB'||grp==='BB')?VS.BL:VS.IP;return V.tb.has(hand)?'raise':(V.call.has(hand)?'call':'fold');}
+  if(RFI[grp]&&RFI[grp].has(hand))return 'raise';
+  if(RFI_MIX[grp]&&RFI_MIX[grp].has(hand))return 'mix';
+  return 'fold';
+}
+function renderGrid(){
+  const el=$('rangeGrid');if(!el||!L)return;
+  if(!G||G.street!==0||G.done||!G.players||!G.players[0]||G.players[0].folded){el.innerHTML='';return;}
+  const p=G.players[0];const facingRaise=G.currentBet>1.0001;
+  if(p.grp==='BB'&&!facingRaise){el.innerHTML='<div class="gridhdr">'+L.gridBB+'</div>';return;}
+  const heroHand=handStr(p.cards[0],p.cards[1]);
+  const ranks=['A','K','Q','J','T','9','8','7','6','5','4','3','2'];
+  let h='<div class="gridhdr">'+L.gridTitle+' — '+p.pos+(facingRaise?(' '+L.gridVsRaise):'')+'</div><table class="rangegrid">';
+  for(let i=0;i<13;i++){h+='<tr>';for(let j=0;j<13;j++){
+    const hi=ranks[Math.min(i,j)],lo=ranks[Math.max(i,j)];
+    let hand;if(i===j)hand=ranks[i]+ranks[i];else if(i<j)hand=hi+lo+'s';else hand=hi+lo+'o';
+    const a=actionForGrid(hand,p.grp,facingRaise);
+    h+='<td class="g-'+a+(hand===heroHand?' g-hl':'')+'">'+hand+'</td>';
+  }h+='</tr>';}
+  h+='</table><div class="gridleg"><span class="gsw g-raise"></span>'+L.gridRaise+'<span class="gsw g-mix"></span>'+L.gridMix+(facingRaise?('<span class="gsw g-call"></span>'+L.gridCall):'')+'<span class="gsw g-fold"></span>'+L.gridFold+'</div>';
+  el.innerHTML=h;
+}
+function renderReport(){$('report').innerHTML='<div class="foot">'+L.reportPlaceholder+'</div>';}
+function finalReport(headline){
+  stats.hands++;updateStats();
+  const byStreet={};
+  G.log.forEach(d=>{(byStreet[d.streetIdx]=byStreet[d.streetIdx]||[]).push(d);});
+  let html='<div class="street-block" style="border-color:#3a3f46"><b>'+headline+'</b></div>';
+  [0,1,2,3].forEach(idx=>{
+    if(!byStreet[idx])return;
+    html+='<div class="street-block"><h4>'+L.streets[idx]+'</h4>';
+    byStreet[idx].forEach(d=>{
+      const vt=L.verdict[d.verdict], vc=({ok:'v-ok',meh:'v-meh',bad:'v-bad'})[d.verdict];
+      const actHe=L.actFull[d.act]||d.act, recHe=L.actFull[d.rec]||d.rec;
+      const eqTxt=(d.eq!=null)?(' <span style="color:var(--muted)">('+L.equityWord+' '+(d.eq*100).toFixed(0)+'%)</span>'):'';
+      const tagTxt=(d.tag==='gto')?L.tagGTO:L.tagExp;
+      html+='<div class="dec"><span>'+L.chose+' <b>'+actHe+'</b>'+eqTxt+'</span>'+
+            '<span><span class="tag '+d.tag+'">'+tagTxt+'</span> <span class="'+vc+'">'+vt+'</span></span></div>'+
+            '<div class="why">'+L.recommend+' <b>'+recHe+'</b>. '+d.why+'</div>';
+    });
+    html+='</div>';
+  });
+  html+='<div class="foot">'+L.reportFoot+'</div>';
+  $('report').innerHTML=html;
+  stats.bankHist.push(Math.round(stats.bank*10)/10);if(stats.bankHist.length>600)stats.bankHist.shift();saveStats();renderLeaks();renderProgress();
+}
+</script>
+</body>
+</html>
